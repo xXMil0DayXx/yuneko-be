@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class ReportController implements ReportApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteReport(Long id) {
+	public ResponseEntity<Void> deleteReport(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class ReportController implements ReportApi {
 	}
 
 	@Override
-	public ResponseEntity<ReportDto> getReport(Long id) {
+	public ResponseEntity<ReportDto> getReport(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class ReportController implements ReportApi {
 	}
 
 	@Override
-	public ResponseEntity<ReportDto> updateReport(Long id, ReportDto reportDto) {
+	public ResponseEntity<ReportDto> updateReport(UUID id, ReportDto reportDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}

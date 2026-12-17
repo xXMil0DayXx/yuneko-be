@@ -2,6 +2,8 @@ package com.yuneko.v1.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -14,7 +16,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "user_languages", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "language_id"}))
+@Table(name = "user_languages", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id", "language_code"}))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,9 +25,9 @@ public class UserLanguage extends BaseEntity {
 	@JoinColumn(name = "user_id", nullable = false)
 	private User user;
 
-	@ManyToOne(fetch = FetchType.EAGER, optional = false)
-	@JoinColumn(name = "language_id", nullable = false)
-	private Language language;
+	@Enumerated(EnumType.STRING)
+	@Column(name = "language_code", nullable = false, length = 16)
+	private LanguageCode language;
 
 	@Column(nullable = false)
 	private int level;
@@ -37,8 +39,7 @@ public class UserLanguage extends BaseEntity {
 			throw new IllegalArgumentException("Language level must be between 1 and 5");
 		}
 		if (user != null && user.getNativeLanguage() != null && language != null
-				&& user.getNativeLanguage().getId() != null
-				&& user.getNativeLanguage().getId().equals(language.getId())) {
+				&& user.getNativeLanguage() == language) {
 			throw new IllegalArgumentException("A user cannot study their native language");
 		}
 	}

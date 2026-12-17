@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class UserLanguageController implements UserLanguageApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteUserLanguage(Long id) {
+	public ResponseEntity<Void> deleteUserLanguage(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class UserLanguageController implements UserLanguageApi {
 	}
 
 	@Override
-	public ResponseEntity<UserLanguageDto> getUserLanguage(Long id) {
+	public ResponseEntity<UserLanguageDto> getUserLanguage(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class UserLanguageController implements UserLanguageApi {
 	}
 
 	@Override
-	public ResponseEntity<UserLanguageDto> updateUserLanguage(Long id, UserLanguageDto userLanguageDto) {
+	public ResponseEntity<UserLanguageDto> updateUserLanguage(UUID id, UserLanguageDto userLanguageDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}

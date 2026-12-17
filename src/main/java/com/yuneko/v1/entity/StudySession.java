@@ -3,6 +3,8 @@ package com.yuneko.v1.entity;
 import java.time.OffsetDateTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -21,9 +23,9 @@ public class StudySession extends BaseEntity {
 	@JoinColumn(name = "user_id", nullable = false)
 	private User user;
 
-	@ManyToOne(fetch = FetchType.EAGER, optional = false)
-	@JoinColumn(name = "language_id", nullable = false)
-	private Language language;
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false, length = 16)
+	private LanguageCode language;
 
 	@Column(nullable = false)
 	private OffsetDateTime startedAt;

@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class UserController implements UserApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteUser(Long id) {
+	public ResponseEntity<Void> deleteUser(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class UserController implements UserApi {
 	}
 
 	@Override
-	public ResponseEntity<UserDto> getUser(Long id) {
+	public ResponseEntity<UserDto> getUser(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class UserController implements UserApi {
 	}
 
 	@Override
-	public ResponseEntity<UserDto> updateUser(Long id, UserDto userDto) {
+	public ResponseEntity<UserDto> updateUser(UUID id, UserDto userDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}

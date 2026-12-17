@@ -2,9 +2,8 @@ package com.yuneko.v1.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -34,7 +33,7 @@ public class User extends BaseEntity {
 	@Column(nullable = false)
 	private boolean admin;
 
-	@ManyToOne(fetch = FetchType.EAGER)
-	@JoinColumn(name = "native_language_id")
-	private Language nativeLanguage;
+	@Enumerated(EnumType.STRING)
+	@Column(name = "native_language", length = 16)
+	private LanguageCode nativeLanguage;
 }

@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class NotificationController implements NotificationApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteNotification(Long id) {
+	public ResponseEntity<Void> deleteNotification(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class NotificationController implements NotificationApi {
 	}
 
 	@Override
-	public ResponseEntity<NotificationDto> getNotification(Long id) {
+	public ResponseEntity<NotificationDto> getNotification(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class NotificationController implements NotificationApi {
 	}
 
 	@Override
-	public ResponseEntity<NotificationDto> updateNotification(Long id, NotificationDto notificationDto) {
+	public ResponseEntity<NotificationDto> updateNotification(UUID id, NotificationDto notificationDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}

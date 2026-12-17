@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class RoomMemberController implements RoomMemberApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteRoomMember(Long id) {
+	public ResponseEntity<Void> deleteRoomMember(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class RoomMemberController implements RoomMemberApi {
 	}
 
 	@Override
-	public ResponseEntity<RoomMemberDto> getRoomMember(Long id) {
+	public ResponseEntity<RoomMemberDto> getRoomMember(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class RoomMemberController implements RoomMemberApi {
 	}
 
 	@Override
-	public ResponseEntity<RoomMemberDto> updateRoomMember(Long id, RoomMemberDto roomMemberDto) {
+	public ResponseEntity<RoomMemberDto> updateRoomMember(UUID id, RoomMemberDto roomMemberDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}

@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class StudySessionController implements StudySessionApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteStudySession(Long id) {
+	public ResponseEntity<Void> deleteStudySession(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class StudySessionController implements StudySessionApi {
 	}
 
 	@Override
-	public ResponseEntity<StudySessionDto> getStudySession(Long id) {
+	public ResponseEntity<StudySessionDto> getStudySession(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class StudySessionController implements StudySessionApi {
 	}
 
 	@Override
-	public ResponseEntity<StudySessionDto> updateStudySession(Long id, StudySessionDto studySessionDto) {
+	public ResponseEntity<StudySessionDto> updateStudySession(UUID id, StudySessionDto studySessionDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}

@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class FlashcardProgressController implements FlashcardProgressApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteFlashcardProgress(Long id) {
+	public ResponseEntity<Void> deleteFlashcardProgress(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class FlashcardProgressController implements FlashcardProgressApi {
 	}
 
 	@Override
-	public ResponseEntity<FlashcardProgressDto> getFlashcardProgress(Long id) {
+	public ResponseEntity<FlashcardProgressDto> getFlashcardProgress(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class FlashcardProgressController implements FlashcardProgressApi {
 	}
 
 	@Override
-	public ResponseEntity<FlashcardProgressDto> updateFlashcardProgress(Long id,
+	public ResponseEntity<FlashcardProgressDto> updateFlashcardProgress(UUID id,
 			FlashcardProgressDto flashcardProgressDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();

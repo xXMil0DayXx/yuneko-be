@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class FollowController implements FollowApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteFollow(Long id) {
+	public ResponseEntity<Void> deleteFollow(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class FollowController implements FollowApi {
 	}
 
 	@Override
-	public ResponseEntity<FollowDto> getFollow(Long id) {
+	public ResponseEntity<FollowDto> getFollow(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class FollowController implements FollowApi {
 	}
 
 	@Override
-	public ResponseEntity<FollowDto> updateFollow(Long id, FollowDto followDto) {
+	public ResponseEntity<FollowDto> updateFollow(UUID id, FollowDto followDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}

@@ -1,6 +1,7 @@
 package com.yuneko.v1.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,7 +30,7 @@ public class MomentController implements MomentApi {
 	}
 
 	@Override
-	public ResponseEntity<Void> deleteMoment(Long id) {
+	public ResponseEntity<Void> deleteMoment(UUID id) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
@@ -38,7 +39,7 @@ public class MomentController implements MomentApi {
 	}
 
 	@Override
-	public ResponseEntity<MomentDto> getMoment(Long id) {
+	public ResponseEntity<MomentDto> getMoment(UUID id) {
 		return repository.findById(id)
 				.map(mapper::toDto)
 				.map(ResponseEntity::ok)
@@ -51,7 +52,7 @@ public class MomentController implements MomentApi {
 	}
 
 	@Override
-	public ResponseEntity<MomentDto> updateMoment(Long id, MomentDto momentDto) {
+	public ResponseEntity<MomentDto> updateMoment(UUID id, MomentDto momentDto) {
 		if (!repository.existsById(id)) {
 			return ResponseEntity.notFound().build();
 		}
