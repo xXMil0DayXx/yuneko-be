@@ -3,16 +3,944 @@ info:
   title: Yuneko API
   version: 1.0.0
 paths:
-  /test:
+  /users:
     get:
-      tags:
-        - Test
-      operationId: getTest
-      summary: Test endpoint
+      tags: [User]
+      operationId: listUsers
       responses:
-        '200':
-          description: Test response
+        "200":
+          description: Users
           content:
-            text/plain:
+            application/json:
               schema:
-                type: string
+                { type: array, items: { $ref: "#/components/schemas/UserDto" } }
+    post:
+      tags: [User]
+      operationId: createUser
+      requestBody: { $ref: "#/components/requestBodies/UserRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/UserResponse" }
+  /users/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [User]
+      operationId: getUser
+      responses:
+        "200": { $ref: "#/components/responses/UserResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [User]
+      operationId: updateUser
+      requestBody: { $ref: "#/components/requestBodies/UserRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/UserResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [User]
+      operationId: deleteUser
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /languages:
+    get:
+      tags: [Language]
+      operationId: listLanguages
+      responses:
+        "200":
+          description: Languages
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/LanguageDto" },
+                }
+    post:
+      tags: [Language]
+      operationId: createLanguage
+      requestBody: { $ref: "#/components/requestBodies/LanguageRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/LanguageResponse" }
+  /languages/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Language]
+      operationId: getLanguage
+      responses:
+        "200": { $ref: "#/components/responses/LanguageResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Language]
+      operationId: updateLanguage
+      requestBody: { $ref: "#/components/requestBodies/LanguageRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/LanguageResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Language]
+      operationId: deleteLanguage
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /user-languages:
+    get:
+      tags: [UserLanguage]
+      operationId: listUserLanguages
+      responses:
+        "200":
+          description: User language levels
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/UserLanguageDto" },
+                }
+    post:
+      tags: [UserLanguage]
+      operationId: createUserLanguage
+      requestBody: { $ref: "#/components/requestBodies/UserLanguageRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/UserLanguageResponse" }
+  /user-languages/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [UserLanguage]
+      operationId: getUserLanguage
+      responses:
+        "200": { $ref: "#/components/responses/UserLanguageResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [UserLanguage]
+      operationId: updateUserLanguage
+      requestBody: { $ref: "#/components/requestBodies/UserLanguageRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/UserLanguageResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [UserLanguage]
+      operationId: deleteUserLanguage
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /moments:
+    get:
+      tags: [Moment]
+      operationId: listMoments
+      responses:
+        "200":
+          description: Moments
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/MomentDto" },
+                }
+    post:
+      tags: [Moment]
+      operationId: createMoment
+      requestBody: { $ref: "#/components/requestBodies/MomentRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/MomentResponse" }
+  /moments/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Moment]
+      operationId: getMoment
+      responses:
+        "200": { $ref: "#/components/responses/MomentResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Moment]
+      operationId: updateMoment
+      requestBody: { $ref: "#/components/requestBodies/MomentRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/MomentResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Moment]
+      operationId: deleteMoment
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /moment-likes:
+    get:
+      tags: [MomentLike]
+      operationId: listMomentLikes
+      responses:
+        "200":
+          description: Moment likes
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/MomentLikeDto" },
+                }
+    post:
+      tags: [MomentLike]
+      operationId: createMomentLike
+      requestBody: { $ref: "#/components/requestBodies/MomentLikeRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/MomentLikeResponse" }
+  /moment-likes/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [MomentLike]
+      operationId: getMomentLike
+      responses:
+        "200": { $ref: "#/components/responses/MomentLikeResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [MomentLike]
+      operationId: updateMomentLike
+      requestBody: { $ref: "#/components/requestBodies/MomentLikeRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/MomentLikeResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [MomentLike]
+      operationId: deleteMomentLike
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /comments:
+    get:
+      tags: [Comment]
+      operationId: listComments
+      responses:
+        "200":
+          description: Comments
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/CommentDto" },
+                }
+    post:
+      tags: [Comment]
+      operationId: createComment
+      requestBody: { $ref: "#/components/requestBodies/CommentRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/CommentResponse" }
+  /comments/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Comment]
+      operationId: getComment
+      responses:
+        "200": { $ref: "#/components/responses/CommentResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Comment]
+      operationId: updateComment
+      requestBody: { $ref: "#/components/requestBodies/CommentRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/CommentResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Comment]
+      operationId: deleteComment
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /follows:
+    get:
+      tags: [Follow]
+      operationId: listFollows
+      responses:
+        "200":
+          description: Follows
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/FollowDto" },
+                }
+    post:
+      tags: [Follow]
+      operationId: createFollow
+      requestBody: { $ref: "#/components/requestBodies/FollowRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/FollowResponse" }
+  /follows/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Follow]
+      operationId: getFollow
+      responses:
+        "200": { $ref: "#/components/responses/FollowResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Follow]
+      operationId: updateFollow
+      requestBody: { $ref: "#/components/requestBodies/FollowRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/FollowResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Follow]
+      operationId: deleteFollow
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /rooms:
+    get:
+      tags: [Room]
+      operationId: listRooms
+      responses:
+        "200":
+          description: Rooms
+          content:
+            application/json:
+              schema:
+                { type: array, items: { $ref: "#/components/schemas/RoomDto" } }
+    post:
+      tags: [Room]
+      operationId: createRoom
+      requestBody: { $ref: "#/components/requestBodies/RoomRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/RoomResponse" }
+  /rooms/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Room]
+      operationId: getRoom
+      responses:
+        "200": { $ref: "#/components/responses/RoomResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Room]
+      operationId: updateRoom
+      requestBody: { $ref: "#/components/requestBodies/RoomRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/RoomResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Room]
+      operationId: deleteRoom
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /room-members:
+    get:
+      tags: [RoomMember]
+      operationId: listRoomMembers
+      responses:
+        "200":
+          description: Room members
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/RoomMemberDto" },
+                }
+    post:
+      tags: [RoomMember]
+      operationId: createRoomMember
+      requestBody: { $ref: "#/components/requestBodies/RoomMemberRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/RoomMemberResponse" }
+  /room-members/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [RoomMember]
+      operationId: getRoomMember
+      responses:
+        "200": { $ref: "#/components/responses/RoomMemberResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [RoomMember]
+      operationId: updateRoomMember
+      requestBody: { $ref: "#/components/requestBodies/RoomMemberRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/RoomMemberResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [RoomMember]
+      operationId: deleteRoomMember
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /room-messages:
+    get:
+      tags: [RoomMessage]
+      operationId: listRoomMessages
+      responses:
+        "200":
+          description: Room messages
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/RoomMessageDto" },
+                }
+    post:
+      tags: [RoomMessage]
+      operationId: createRoomMessage
+      requestBody: { $ref: "#/components/requestBodies/RoomMessageRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/RoomMessageResponse" }
+  /room-messages/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [RoomMessage]
+      operationId: getRoomMessage
+      responses:
+        "200": { $ref: "#/components/responses/RoomMessageResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [RoomMessage]
+      operationId: updateRoomMessage
+      requestBody: { $ref: "#/components/requestBodies/RoomMessageRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/RoomMessageResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [RoomMessage]
+      operationId: deleteRoomMessage
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /flashcards:
+    get:
+      tags: [Flashcard]
+      operationId: listFlashcards
+      responses:
+        "200":
+          description: Flashcards
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/FlashcardDto" },
+                }
+    post:
+      tags: [Flashcard]
+      operationId: createFlashcard
+      requestBody: { $ref: "#/components/requestBodies/FlashcardRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/FlashcardResponse" }
+  /flashcards/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Flashcard]
+      operationId: getFlashcard
+      responses:
+        "200": { $ref: "#/components/responses/FlashcardResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Flashcard]
+      operationId: updateFlashcard
+      requestBody: { $ref: "#/components/requestBodies/FlashcardRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/FlashcardResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Flashcard]
+      operationId: deleteFlashcard
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /flashcard-progress:
+    get:
+      tags: [FlashcardProgress]
+      operationId: listFlashcardProgress
+      responses:
+        "200":
+          description: Flashcard progress
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/FlashcardProgressDto" },
+                }
+    post:
+      tags: [FlashcardProgress]
+      operationId: createFlashcardProgress
+      requestBody:
+        { $ref: "#/components/requestBodies/FlashcardProgressRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/FlashcardProgressResponse" }
+  /flashcard-progress/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [FlashcardProgress]
+      operationId: getFlashcardProgress
+      responses:
+        "200": { $ref: "#/components/responses/FlashcardProgressResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [FlashcardProgress]
+      operationId: updateFlashcardProgress
+      requestBody:
+        { $ref: "#/components/requestBodies/FlashcardProgressRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/FlashcardProgressResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [FlashcardProgress]
+      operationId: deleteFlashcardProgress
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /study-sessions:
+    get:
+      tags: [StudySession]
+      operationId: listStudySessions
+      responses:
+        "200":
+          description: Study sessions
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/StudySessionDto" },
+                }
+    post:
+      tags: [StudySession]
+      operationId: createStudySession
+      requestBody: { $ref: "#/components/requestBodies/StudySessionRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/StudySessionResponse" }
+  /study-sessions/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [StudySession]
+      operationId: getStudySession
+      responses:
+        "200": { $ref: "#/components/responses/StudySessionResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [StudySession]
+      operationId: updateStudySession
+      requestBody: { $ref: "#/components/requestBodies/StudySessionRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/StudySessionResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [StudySession]
+      operationId: deleteStudySession
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /notifications:
+    get:
+      tags: [Notification]
+      operationId: listNotifications
+      responses:
+        "200":
+          description: Notifications
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/NotificationDto" },
+                }
+    post:
+      tags: [Notification]
+      operationId: createNotification
+      requestBody: { $ref: "#/components/requestBodies/NotificationRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/NotificationResponse" }
+  /notifications/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Notification]
+      operationId: getNotification
+      responses:
+        "200": { $ref: "#/components/responses/NotificationResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Notification]
+      operationId: updateNotification
+      requestBody: { $ref: "#/components/requestBodies/NotificationRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/NotificationResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Notification]
+      operationId: deleteNotification
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /reports:
+    get:
+      tags: [Report]
+      operationId: listReports
+      responses:
+        "200":
+          description: Reports
+          content:
+            application/json:
+              schema:
+                {
+                  type: array,
+                  items: { $ref: "#/components/schemas/ReportDto" },
+                }
+    post:
+      tags: [Report]
+      operationId: createReport
+      requestBody: { $ref: "#/components/requestBodies/ReportRequest" }
+      responses:
+        "201": { $ref: "#/components/responses/ReportResponse" }
+  /reports/{id}:
+    parameters: [{ $ref: "#/components/parameters/Id" }]
+    get:
+      tags: [Report]
+      operationId: getReport
+      responses:
+        "200": { $ref: "#/components/responses/ReportResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      tags: [Report]
+      operationId: updateReport
+      requestBody: { $ref: "#/components/requestBodies/ReportRequest" }
+      responses:
+        "200": { $ref: "#/components/responses/ReportResponse" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Report]
+      operationId: deleteReport
+      responses:
+        "204": { $ref: "#/components/responses/Deleted" }
+        "404": { $ref: "#/components/responses/NotFound" }
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+  responses:
+    NotFound:
+      description: Resource not found
+    Deleted:
+      description: Resource deleted
+    UserResponse:
+      description: User
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/UserDto" }
+    LanguageResponse:
+      description: Language
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/LanguageDto" }
+    UserLanguageResponse:
+      description: User language
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/UserLanguageDto" }
+    MomentResponse:
+      description: Moment
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/MomentDto" }
+    MomentLikeResponse:
+      description: Moment like
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/MomentLikeDto" }
+    CommentResponse:
+      description: Comment
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/CommentDto" }
+    FollowResponse:
+      description: Follow
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/FollowDto" }
+    RoomResponse:
+      description: Room
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/RoomDto" }
+    RoomMemberResponse:
+      description: Room member
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/RoomMemberDto" }
+    RoomMessageResponse:
+      description: Room message
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/RoomMessageDto" }
+    FlashcardResponse:
+      description: Flashcard
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/FlashcardDto" }
+    FlashcardProgressResponse:
+      description: Flashcard progress
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/FlashcardProgressDto" }
+    StudySessionResponse:
+      description: Study session
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/StudySessionDto" }
+    NotificationResponse:
+      description: Notification
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/NotificationDto" }
+    ReportResponse:
+      description: Report
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ReportDto" }
+  requestBodies:
+    UserRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/UserDto" }
+    LanguageRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/LanguageDto" }
+    UserLanguageRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/UserLanguageDto" }
+    MomentRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/MomentDto" }
+    MomentLikeRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/MomentLikeDto" }
+    CommentRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/CommentDto" }
+    FollowRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/FollowDto" }
+    RoomRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/RoomDto" }
+    RoomMemberRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/RoomMemberDto" }
+    RoomMessageRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/RoomMessageDto" }
+    FlashcardRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/FlashcardDto" }
+    FlashcardProgressRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/FlashcardProgressDto" }
+    StudySessionRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/StudySessionDto" }
+    NotificationRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/NotificationDto" }
+    ReportRequest:
+      required: true
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/ReportDto" }
+  schemas:
+    UserRefDto:
+      type: object
+      required: [id]
+      properties:
+        id: { type: integer, format: int64 }
+    LanguageRefDto:
+      type: object
+      required: [id]
+      properties:
+        id: { type: integer, format: int64 }
+    MomentRefDto:
+      type: object
+      required: [id]
+      properties:
+        id: { type: integer, format: int64 }
+    RoomRefDto:
+      type: object
+      required: [id]
+      properties:
+        id: { type: integer, format: int64 }
+    FlashcardRefDto:
+      type: object
+      required: [id]
+      properties:
+        id: { type: integer, format: int64 }
+    UserDto:
+      type: object
+      required: [username, displayName]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        username: { type: string, maxLength: 40 }
+        displayName: { type: string, maxLength: 80 }
+        bio: { type: string, maxLength: 500, nullable: true }
+        avatarUrl: { type: string, format: uri, nullable: true }
+        coverUrl: { type: string, format: uri, nullable: true }
+        admin: { type: boolean, default: false }
+        nativeLanguage: { $ref: "#/components/schemas/LanguageRefDto" }
+    LanguageDto:
+      type: object
+      required: [code]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        code: { type: string, enum: [JAPANESE, ENGLISH] }
+    UserLanguageDto:
+      type: object
+      required: [user, language, level]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        user: { $ref: "#/components/schemas/UserRefDto" }
+        language: { $ref: "#/components/schemas/LanguageRefDto" }
+        level: { type: integer, minimum: 1, maximum: 5 }
+    MomentDto:
+      type: object
+      required: [author, text, visibility]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        author: { $ref: "#/components/schemas/UserRefDto" }
+        text: { type: string, maxLength: 5000 }
+        imageUrl: { type: string, format: uri, nullable: true }
+        languageLevel: { type: integer, minimum: 1, maximum: 5, nullable: true }
+        visibility: { type: string, enum: [PRIVATE, FOLLOWERS, PUBLIC] }
+    MomentLikeDto:
+      type: object
+      required: [user, moment]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        user: { $ref: "#/components/schemas/UserRefDto" }
+        moment: { $ref: "#/components/schemas/MomentRefDto" }
+    CommentDto:
+      type: object
+      required: [author, moment, text]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        author: { $ref: "#/components/schemas/UserRefDto" }
+        moment: { $ref: "#/components/schemas/MomentRefDto" }
+        text: { type: string, maxLength: 2000 }
+    FollowDto:
+      type: object
+      required: [follower, followed]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        follower: { $ref: "#/components/schemas/UserRefDto" }
+        followed: { $ref: "#/components/schemas/UserRefDto" }
+    RoomDto:
+      type: object
+      required: [creator, title]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        creator: { $ref: "#/components/schemas/UserRefDto" }
+        title: { type: string, maxLength: 100 }
+        description: { type: string, maxLength: 1000, nullable: true }
+        rules: { type: string, maxLength: 2000, nullable: true }
+        open: { type: boolean, default: true }
+    RoomMemberDto:
+      type: object
+      required: [room, user, role]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        room: { $ref: "#/components/schemas/RoomRefDto" }
+        user: { $ref: "#/components/schemas/UserRefDto" }
+        role: { type: string, enum: [MEMBER, ADMIN] }
+    RoomMessageDto:
+      type: object
+      required: [room, author, text]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        room: { $ref: "#/components/schemas/RoomRefDto" }
+        author: { $ref: "#/components/schemas/UserRefDto" }
+        text: { type: string, maxLength: 4000 }
+    FlashcardDto:
+      type: object
+      required: [character, meaning, exampleSentence]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        character: { type: string, maxLength: 100 }
+        meaning: { type: string, maxLength: 500 }
+        exampleSentence: { type: string, maxLength: 1000 }
+        imageUrl: { type: string, format: uri, nullable: true }
+    FlashcardProgressDto:
+      type: object
+      required: [user, flashcard]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        user: { $ref: "#/components/schemas/UserRefDto" }
+        flashcard: { $ref: "#/components/schemas/FlashcardRefDto" }
+        repetitionCount: { type: integer, minimum: 0, default: 0 }
+        lastReviewedAt: { type: string, format: date-time, nullable: true }
+        dueAt: { type: string, format: date-time, nullable: true }
+    StudySessionDto:
+      type: object
+      required: [user, language, startedAt]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        user: { $ref: "#/components/schemas/UserRefDto" }
+        language: { $ref: "#/components/schemas/LanguageRefDto" }
+        startedAt: { type: string, format: date-time }
+        endedAt: { type: string, format: date-time, nullable: true }
+        cardsReviewed: { type: integer, minimum: 0, default: 0 }
+    NotificationDto:
+      type: object
+      required: [recipient, type, message]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        recipient: { $ref: "#/components/schemas/UserRefDto" }
+        type:
+          { type: string, enum: [MOMENT_LIKE, COMMENT, FOLLOW, ROOM, SYSTEM] }
+        message: { type: string, maxLength: 500 }
+        read: { type: boolean, default: false }
+        createdAt: { type: string, format: date-time, readOnly: true }
+    ReportDto:
+      type: object
+      required: [reporter, targetType, targetId, reason]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        reporter: { $ref: "#/components/schemas/UserRefDto" }
+        targetType:
+          { type: string, enum: [USER, MOMENT, COMMENT, ROOM, ROOM_MESSAGE] }
+        targetId: { type: integer, format: int64 }
+        reason: { type: string, maxLength: 1000 }
+        status:
+          {
+            type: string,
+            enum: [OPEN, REVIEWED, RESOLVED, DISMISSED],
+            default: OPEN,
+          }
+        createdAt: { type: string, format: date-time, readOnly: true }

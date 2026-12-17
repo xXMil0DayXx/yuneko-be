@@ -1,0 +1,62 @@
+package com.yuneko.v1.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.yuneko.v1.entity.RoomMessage;
+import com.yuneko.v1.generated.api.RoomMessageApi;
+import com.yuneko.v1.generated.model.RoomMessageDto;
+import com.yuneko.v1.mapper.YunekoMapper;
+import com.yuneko.v1.persistence.RoomMessageRepository;
+
+@RestController
+public class RoomMessageController implements RoomMessageApi {
+	private final RoomMessageRepository repository;
+	private final YunekoMapper mapper;
+
+	public RoomMessageController(RoomMessageRepository repository, YunekoMapper mapper) {
+		this.repository = repository;
+		this.mapper = mapper;
+	}
+
+	@Override
+	public ResponseEntity<RoomMessageDto> createRoomMessage(RoomMessageDto roomMessageDto) {
+		return ResponseEntity.status(HttpStatus.CREATED)
+				.body(mapper.toDto(repository.save(mapper.toEntity(roomMessageDto))));
+	}
+
+	@Override
+	public ResponseEntity<Void> deleteRoomMessage(Long id) {
+		if (!repository.existsById(id)) {
+			return ResponseEntity.notFound().build();
+		}
+		repository.deleteById(id);
+		return ResponseEntity.noContent().build();
+	}
+
+	@Override
+	public ResponseEntity<RoomMessageDto> getRoomMessage(Long id) {
+		return repository.findById(id)
+				.map(mapper::toDto)
+				.map(ResponseEntity::ok)
+				.orElseGet(() -> ResponseEntity.notFound().build());
+	}
+
+	@Override
+	public ResponseEntity<List<RoomMessageDto>> listRoomMessages() {
+		return ResponseEntity.ok(repository.findAll().stream().map(mapper::toDto).toList());
+	}
+
+	@Override
+	public ResponseEntity<RoomMessageDto> updateRoomMessage(Long id, RoomMessageDto roomMessageDto) {
+		if (!repository.existsById(id)) {
+			return ResponseEntity.notFound().build();
+		}
+		RoomMessage roomMessage = mapper.toEntity(roomMessageDto);
+		roomMessage.setId(id);
+		return ResponseEntity.ok(mapper.toDto(repository.save(roomMessage)));
+	}
+}
